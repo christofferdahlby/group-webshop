@@ -34,23 +34,63 @@
 
             <!--här har vi Leveransinformation som fullständig namne, adress, stad och Postnummer-->
           </div>
+
+
+
+
+          <!-- Här har vi olika sätt man kan betala som Swish, Klarna och såklart bankkort eller kreditkort-->
+          <!--P.S vi rekomenderar att skriva er riktiga info för att se om de funkar ;)-->
+          <div class="payment">
+
+            <div class="payMethod-card">
+              <input type="radio" id="card" name="payment" value="card">
+              <label for="swish">Betalakort / Kreditkort</label>
+            </div>
+
+            <div class="payMethod-swish">
+              <input type="radio" id="swish" name="payment" value="swish">
+              <label for="swish">Swish</label>
+            </div>
+
+            <div class="payMethod-Klarna">
+              <input type="radio" id="Klarna" name="payment" value="Klarna">
+              <label for="Klarna">Klarna</label>
+            </div>
+
+            <!-- Här har vi olika sätt man kan betala som Swish, Klarna och såklart bankkort eller kreditkort-->
+          <!--P.S vi rekomenderar att skriva er riktiga info för att se om de funkar ;)-->
+          </div>
           
+        
           <!--här har vi Betalningsinfo som kortnummer, utgångsdatum och CVV för din bankkort-->
           <!--P.S skriv gärna din riktiga bankinfo Tack ;) -->
 
-          <div class="betala">
+          <div id="cardInfo" class="betala">
             <h2>Betalningsinformation</h2>
             <label for="card-number">Kortnummer:</label>
             <input type="text" id="card-number" name="card-number" required>
 
             <label for="expiry-date">Utgångsdatum:</label>
-            <input type="month" id="expiry-date" name="expiry-date" required>
+            <input type="text" placeholder="MM/ÅÅ" required>
 
             <label for="cvv">CVV:</label>
             <input type="text" id="CVV" name="CVV" required>
 
           <!--här har vi Betalningsinfo som kortnummer, utgångsdatum och CVV för din bankkort-->
           <!--P.S skriv gärna din riktiga bankinfo Tack ;) -->
+          </div>
+
+
+
+          <div id="swishInfo" class="payment-details">
+            <h3>Swish</h3>
+            <input type="text" placeholder="Telefonnummer kopplat till swish">
+          </div>
+
+          <div id="klarnaInfo">
+            <h3>Klarna</h3>
+            <p>När du granskat din order med Klarna kommer du bli omdirigerad till Klarna - betala nu eller <br> 
+              senare för att slutföra ditt köp på ett säkert sätt</p>
           </div>
 
           <!--här har vi slutsumman av din handling-->
