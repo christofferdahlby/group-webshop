@@ -15,6 +15,8 @@ radios.forEach(r => {
     swishInfo.style.display = "none";
     klarnaInfo.style.display = "none";
 
+
+    //Här när man väljer en av alternativen så visas bara den
     if (radio.value === "card") {
       cardInfo.style.display = "block";
 
@@ -25,6 +27,13 @@ radios.forEach(r => {
       klarnaInfo.style.display = "block";
     }
 
-
   });
 });
+
+//Här skappar jag html i DOM:n
+
+const checkOutSection = document.createElement("div");
+      checkOutSection.textContent = "hello dis is me det är här jag kommer göra en checkout där pris står";
+      checkOutSection.className = "checkout-container";
+
+      document.body.appendChild(checkOutSection);
