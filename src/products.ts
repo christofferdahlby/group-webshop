@@ -7,7 +7,13 @@ if(productGrid){
     productGrid.innerHTML = "";
 }
 
-let cart: Product[] = [];
+export let cart: Product[] = [];
+
+export const addToCart =  (product: Product) => {
+    cart.push(product);
+    console.log(cart); // ta bort sen
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
 
 const renderProducts = (products: Product[]) => {
     products.forEach((product) => {
@@ -22,6 +28,10 @@ const renderProducts = (products: Product[]) => {
         img.src = product.imageUrl;
         priceTag.innerHTML = product.price;
         productDescription.innerHTML = product.description;
+
+        productContainer.addEventListener("click", () => {
+            addToCart(product);
+        });
 
         imgContainer.appendChild(img);
         productContainer.appendChild(productName);
