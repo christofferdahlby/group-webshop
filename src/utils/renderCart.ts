@@ -1,4 +1,5 @@
 import type { Product } from "../models/Product";
+import { saveCart } from "../products";
 
 const cartContainer = document.getElementById("cart") as HTMLDivElement;
 
@@ -11,6 +12,13 @@ const getCart = (): Product[] => {
     }
     
 };
+
+const removeFromCart = (index: number) => {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    renderCart();
+}
 
 const renderCart = () => {
 
@@ -25,10 +33,14 @@ const renderCart = () => {
     return;
     }
 
-    cart.forEach(item => {
+    cart.forEach((item, index) => {
         const itemDiv = document.createElement("div");
         itemDiv.innerText = `${item.name}: ${item.price} kr`;
         cartContainer.appendChild(itemDiv);
+
+        itemDiv.addEventListener("click", () => {
+            removeFromCart(index);
+        })
     })
 }
 

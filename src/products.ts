@@ -9,13 +9,19 @@ if(productGrid){
 
 export let cart: Product[] = [];
 
-export const addToCart =  (product: Product) => {
-    cart.push(product);
-    console.log(cart); // ta bort sen
+export const saveCart = (cart: Product[]) => {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
 
+export const addToCart =  (product: Product) => {
+    cart.push(product);
+    console.log(cart); // ta bort sen
+    saveCart(cart);
+}
+
 const renderProducts = (products: Product[]) => {
+    if(!productGrid) return; 
+
     products.forEach((product) => {
         const productContainer = document.createElement("div");
         const productName = document.createElement("h3");
@@ -44,5 +50,6 @@ const renderProducts = (products: Product[]) => {
     });
 
 }
-
-renderProducts(products);
+if (productGrid) {
+    renderProducts(products);
+}
