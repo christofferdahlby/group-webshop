@@ -31,9 +31,12 @@ radios.forEach(r => {
 });
 
 //Här skappar jag html i DOM:n
-
-const checkOutSection = document.createElement("div");
+export const summaryBox = () => {
+  const checkOutSection = document.createElement("div");
       checkOutSection.textContent = "hello dis is me det är här jag kommer göra en checkout där pris står";
       checkOutSection.className = "checkout-container";
 
       document.body.appendChild(checkOutSection);
+}
+
+summaryBox();

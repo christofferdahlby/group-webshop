@@ -1,6 +1,6 @@
 export type Product = {
     name: string;
     imageUrl: string;
-    price: string;
+    price: number;
     description: string;
 }
