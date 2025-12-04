@@ -143,6 +143,21 @@ input:focus {
   border-radius: 5px;
 }
 
+.btnMiniDiv {
+  width: 100%;
+  background-color: green;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btnMiniDiv:hover {
+  background-color: #218838;
+}
+
+
 .btn-submit {
   width: 100%;
   padding: 15px;

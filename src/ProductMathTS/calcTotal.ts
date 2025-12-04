@@ -8,7 +8,7 @@ function calculateTotal(product: Product, quantity: number): number {
 }
 
 const myProduct = products[0];
-const quantity = 3;
+const quantity = 1;
 
 const total = calculateTotal(myProduct, quantity);
 console.log(`Total cost: $${total}`);

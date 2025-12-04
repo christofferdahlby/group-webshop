@@ -33,9 +33,18 @@ radios.forEach(r => {
 //Här skappar jag html i DOM:n
 export const summaryBox = () => {
   const checkOutSection = document.createElement("div");
+  const placeOrder = document.createElement("button");
+
+
+
       checkOutSection.textContent = "hello dis is me det är här jag kommer göra en checkout där pris står";
       checkOutSection.className = "checkout-container";
 
+      placeOrder.textContent = "Slutför Köp";
+      placeOrder.type = "submit";
+      placeOrder.className = "btnMiniDiv";
+
+      checkOutSection.appendChild(placeOrder);
       document.body.appendChild(checkOutSection);
 }
 
