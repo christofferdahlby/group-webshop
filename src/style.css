@@ -34,6 +34,41 @@ body {
   color: black;
 }
 
+.containerItems {
+  display: grid;
+  grid-template-columns: 100%;
+  padding: 16px;
+  height: 500px;
+  width: 65%;
+  background-color: beige;
+}
+
+.shopItems {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  width: 65%;
+  color: black;
+}
+
+.Clothing {
+  width: 150px;
+  height: 200px;
+}
+
+.itembody {
+  align-content: flex-start;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 100%;
+  overflow: hidden;
+}
+
+.nameRow {
+  display: flex;
+  max-width: 100%;
+  overflow: hidden;
+}
+
 .container {
   width: 80;
   max-width: 700px;
