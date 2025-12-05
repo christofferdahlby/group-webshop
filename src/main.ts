@@ -44,8 +44,10 @@ export const summaryBox = () => {
       placeOrder.type = "submit";
       placeOrder.className = "btnMiniDiv";
 
+
       checkOutSection.appendChild(placeOrder);
       document.body.appendChild(checkOutSection);
 }
+
 
 summaryBox();

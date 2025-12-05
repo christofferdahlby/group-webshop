@@ -24,7 +24,6 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
@@ -79,17 +78,29 @@ body {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+
+.totResult {
+  position: absolute;
+  top: 170px;
+  right: 290px;
+}
+
 .checkout-container {
   display: grid;
   position: absolute;
   height: 300px;
   top: 60px;
   left: 73%;
-  border: 2px solid black;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 5px;
+}
+
+.Swisha {
+  width: 400px;
 }
 
 .payment {
-  background: yellow;
   padding: 20px;
   max-width: 450px;
   margin: auto;

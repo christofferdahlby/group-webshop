@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="src/style.css">
   </head>
   <body>
+
+
+    
     <!--<div id="app"></div>-->
       <div class="container">
         <h1>Kassa</h1>
@@ -44,17 +47,17 @@
 
             <div class="payMethod-card">
               <input type="radio" id="card" name="payment" value="card">
-              <label for="swish">Betalakort / Kreditkort</label>
+              <label for="swish"><img class="IconCard" src="IMGS/nedladdning.png" alt="pay"></label>
             </div>
 
             <div class="payMethod-swish">
               <input type="radio" id="swish" name="payment" value="swish">
-              <label for="swish">Swish</label>
+              <label for="swish"><img class="Swisha" src="IMGS/Swish_idvB_V0Ma0_0.png" alt="Swisha"></label>
             </div>
 
             <div class="payMethod-Klarna">
               <input type="radio" id="Klarna" name="payment" value="Klarna">
-              <label for="Klarna">Klarna</label>
+              <label for="Klarna"><img class="IconKlarna" src="IMGS/Klarna.png" alt="klar"></label>
             </div>
 
             <!-- Här har vi olika sätt man kan betala som Swish, Klarna och såklart bankkort eller kreditkort-->
@@ -83,7 +86,7 @@
 
 
           <div id="swishInfo" class="payment-details">
-            <h3>Swish</h3>
+            <h3><img class="Swisha" src="IMGS/Swish_idvB_V0Ma0_0.png" alt="Swisha"></h3>
             <p>När du har granskat din order kommer du bli omdirigerad till Swish flr att slutföra att slutföra ditt köp <br> på ett säkert sätt.</p>
             <input type="text" placeholder="Telefonnummer kopplat till swish">
           </div>
@@ -95,35 +98,13 @@
           </div>
 
           <!--här har vi slutsumman av din handling-->
-
-          <div class="sum">
-            <h2>Orderöversikt</h2>
-            <p>Varor: <span class="price" id="items-total">500 SEK</span></p>
-            <p>Frakt: <span class="qty" id="shipping">50 SEK</span></p>
-            <p><strong>Total: <span id="Total">550 SEK</span></strong> </p>
-            <!--här har vi slutsumman av din handling-->
-          </div>
-
           <div id="result"></div>
-
-          <button type="submit" class="btn-submit">Slutför Köp</button>
-
+          <!--här har vi slutsumman av din handling-->
 
 
         </form>
       </div>
     
-    
-
-
-
-
-
-
-
-
-
-
 
 
     <!-- <script type="module" src="/src/main.ts"></script -->>

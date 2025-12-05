@@ -14,7 +14,11 @@ const quantity = i;
 
 const total = calculateTotal(myProduct, quantity);
 
-document.getElementById("result")!.textContent = `Total cost: $${total}`;
+ const resultEL = document.getElementById("result")!;
+
+resultEL.textContent = `Total cost: $${total}`;
+resultEL.className = "totResult";
+
 
 
 
