@@ -35,12 +35,26 @@ const renderCart = () => {
 
     cart.forEach((item, index) => {
         const itemDiv = document.createElement("div");
-        itemDiv.innerText = `${item.name}: ${item.price} kr`;
-        cartContainer.appendChild(itemDiv);
+    
+        const text = document.createElement("p");
+        text.innerText = `${item.name}: ${item.price} kr`;
 
-        itemDiv.addEventListener("click", () => {
+        const imgContainer = document.createElement("div");
+        const img = document.createElement("img");
+        img.src = item.imageUrl;
+        imgContainer.appendChild(img);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.innerHTML = "Ta bort";
+        deleteButton.addEventListener("click", () => {
             removeFromCart(index);
-        })
+        });
+
+        itemDiv.appendChild(text);
+        itemDiv.appendChild(imgContainer);
+        itemDiv.appendChild(deleteButton);
+
+        cartContainer.appendChild(itemDiv);
     })
 }
 
