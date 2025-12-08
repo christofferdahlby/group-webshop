@@ -35,6 +35,7 @@ body {
 
 .containerItems {
   display: grid;
+  justify-content: center;
   grid-template-columns: 100%;
   padding: 16px;
   height: 500px;
@@ -50,8 +51,23 @@ body {
 }
 
 .Clothing {
-  width: 150px;
+  width: 200px;
   height: 200px;
+  position: absolute;
+  right: 1000px;
+  bottom: 400px;
+}
+
+#GoCheckOut {
+  position: absolute;
+  right: 70px;
+  top: 200px;
+}
+
+#continueShoping {
+  position: absolute;
+  right: 70px;
+  top: 150px;
 }
 
 .itembody {
@@ -60,6 +76,16 @@ body {
   display: grid;
   grid-template-columns: 100%;
   overflow: hidden;
+}
+
+.ProductItem {
+  position: absolute;
+  top: 100px;
+}
+
+.sizeBar {
+  position: absolute;
+  top: 150px;
 }
 
 .nameRow {
