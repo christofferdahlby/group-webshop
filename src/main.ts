@@ -44,10 +44,17 @@ export const summaryBox = () => {
       placeOrder.className = "btnMiniDiv";
 
 
+      // loader overlay som ska oxå är en checkmark //
       const loader = document.getElementById("loader") as HTMLDivElement;
 
       placeOrder.addEventListener("click", () => {
       loader.style.display = "block";
+
+        loader.classList.remove("done");
+
+      setTimeout(() => {
+            loader.classList.add("done");        
+      }, 3000);
       });
 
 
