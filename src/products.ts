@@ -7,7 +7,7 @@ if(productGrid){
     productGrid.innerHTML = "";
 }
 
-export let cart: Product[] = [];
+export let cart: Product[] = JSON.parse(localStorage.getItem("cart") || "[]");
 
 export const saveCart = (cart: Product[]) => {
     localStorage.setItem("cart", JSON.stringify(cart));

@@ -7,10 +7,9 @@
     justify-content: center;
     gap: 25px;
     list-style: none;
-    /* position: absolute;
+    position: absolute;
     top: 0;
-    left: 0; */
-    position: relative;
+    left: 0;
 }
 
 #navigation li {
