@@ -117,6 +117,24 @@ const renderCart = () => {
 
         cartContainer.appendChild(card);
     })
+
+    if (cart.length > 0) {
+        
+        // Här ska det totala priset visas
+
+        // Gå till kassan
+        const checkoutContainer = document.createElement("div");
+        checkoutContainer.className = "text-center mt-4 mb-5";
+
+        const checkoutBtn = document.createElement("a");
+        checkoutBtn.className = "btn btn-primary btn-lg px-4";
+        checkoutBtn.href = "/checkout.html";  // eller din kassasida
+        checkoutBtn.innerText = "Gå till kassan";
+
+        checkoutContainer.appendChild(checkoutBtn);
+        cartContainer.appendChild(checkoutContainer);
+
+    }
 }
 
 renderCart();
