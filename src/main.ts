@@ -35,14 +35,21 @@ export const summaryBox = () => {
   const checkOutSection = document.createElement("div");
   const placeOrder = document.createElement("button");
 
-
-
-      checkOutSection.textContent = "hello dis is me det är här jag kommer göra en checkout där pris står";
+ 
       checkOutSection.className = "checkout-container";
 
       placeOrder.textContent = "Slutför Köp";
       placeOrder.type = "submit";
+      placeOrder.id = "checkOutBtn"
       placeOrder.className = "btnMiniDiv";
+
+
+      const loader = document.getElementById("loader") as HTMLDivElement;
+
+      placeOrder.addEventListener("click", () => {
+      loader.style.display = "block";
+      });
+
 
 
       checkOutSection.appendChild(placeOrder);

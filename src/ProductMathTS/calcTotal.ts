@@ -19,8 +19,4 @@ const total = calculateTotal(myProduct, quantity);
 resultEL.textContent = `Total cost: $${total}`;
 resultEL.className = "totResult";
 
-
-
-
 summaryBox();
-
