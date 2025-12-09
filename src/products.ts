@@ -32,7 +32,7 @@ const renderProducts = (products: Product[]) => {
 
         productName.innerHTML = product.name;
         img.src = product.imageUrl;
-        priceTag.innerHTML = product.price;
+        priceTag.innerHTML = product.price.toString();
         productDescription.innerHTML = product.description;
 
         productContainer.addEventListener("click", () => {
