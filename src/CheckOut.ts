@@ -1,3 +1,6 @@
+import { renderCart } from "./utils/renderCart";
+import type { Product } from "./models/Product";
+
 const radios = document.querySelectorAll("input[name='payment']") 
 const cardInfo = document.getElementById("cardInfo") as HTMLDivElement  ;
 const swishInfo = document.getElementById("swishInfo") as HTMLDivElement;
@@ -61,5 +64,30 @@ export const summaryBox = () => {
       document.body.appendChild(checkOutSection);
 }
 
+function getCart(cart: any[]) {
+  localStorage.setItem("cart",JSON.stringify(cart));
+}
 
+function loadCart(): any[] {
+  return JSON.parse(localStorage.getItem("cart") || "[]" );
+}
+
+function calculateCartTotal(cart: any[]): number {
+  return cart.reduce((sum, item) => {
+    return sum + item.price * (item.quantity || 1);
+  }, 0);
+
+}
+
+function renderTotal() {
+    const cart = loadCart();
+    const total = calculateCartTotal(cart);
+
+    const totalEl = document.getElementById("result")!;
+    totalEl.textContent = `Totalt: ${total} kr`;
+    totalEl.className = "totResult";
+  }
+
+renderTotal();
+renderCart();
 summaryBox();
