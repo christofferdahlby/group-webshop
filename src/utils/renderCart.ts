@@ -121,6 +121,15 @@ const renderCart = () => {
     if (cart.length > 0) {
         
         // Här ska det totala priset visas
+        const totalPrice = cart.reduce((sum, item) => {
+        return sum + item.price;
+        }, 0);
+
+        const totalContainer = document.createElement("div");
+        totalContainer.className = "text-end fw-bold fs-5 mt-3";
+        totalContainer.innerText = `Totalt: ${totalPrice} kr`;
+
+        cartContainer.appendChild(totalContainer);
 
         // Gå till kassan
         const checkoutContainer = document.createElement("div");

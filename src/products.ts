@@ -36,8 +36,6 @@ const renderProducts = (products: Product[]) => {
         // Bild
         const img = document.createElement("img");
         img.src = product.imageUrl;
-/*         priceTag.innerHTML = product.price.toString();
-        productDescription.innerHTML = product.description; */
         img.className = "card-img-top";
         img.alt = product.name;
 
