@@ -1,8 +1,10 @@
 import { products } from "../models/productArray";
 import type { Product } from "../models/Product";
 import { summaryBox } from "../main";
+import { renderCart } from "../utils/renderCart";
 
-let i = 10;
+
+
 
 function calculateTotal(product: Product, quantity: number): number {
 
@@ -10,7 +12,7 @@ function calculateTotal(product: Product, quantity: number): number {
 };
 
 const myProduct = products[0];
-const quantity = i;
+const quantity = 1;
 
 const total = calculateTotal(myProduct, quantity);
 
@@ -19,4 +21,6 @@ const total = calculateTotal(myProduct, quantity);
 resultEL.textContent = `Total cost: $${total}`;
 resultEL.className = "totResult";
 
+
+renderCart();
 summaryBox();

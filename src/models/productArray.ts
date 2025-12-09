@@ -2,63 +2,63 @@ import type { Product } from "./Product";
 
 export const products: Product[] = [
     {
-        name: "Produkt 1",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Dunjacka herr oliv",
+        imageUrl: "\Dunjacka herr oliv.jpg",
+        price: 1200,
+        description: "Ett klipp!"
     },
     {
-        name: "Produkt 2",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Dunjacka herr röd",
+        imageUrl: "\Dunjacka herr röd.png",
+        price: 1100,
+        description: "Lys upp i mörkret!"
     },
     {
-        name: "Produkt 3",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Öronlappsmössa dam röd",
+        imageUrl: "\Öronlappsmössa dam röd.jpg",
+        price: 495,
+        description: "Håller dig varm!"
     },
     {
-        name: "Produkt 4",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Parkas dam orange",
+        imageUrl: "\Parkas dam orange.jpg",
+        price: 1500,
+        description: "Varm och snygg!"
     },
     {
-        name: "Produkt 5",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Vintermössa barn blå",
+        imageUrl: "\Vintermössa barn blå.jpg",
+        price: 395,
+        description: "Täcker öronen!"
     },
     {
-        name: "Produkt 6",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Vintermössa barn",
+        imageUrl: "\Vintermössa barn.jpg",
+        price: 395,
+        description: "Varm och skön!"
     },
     {
-        name: "Produkt 7",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Vintermössa dam ljusblå",
+        imageUrl: "\Vintermössa dam ljusblå.jpg",
+        price: 295,
+        description: "Kolla in det låga priset!"
     },
     {
-        name: "Produkt 8",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Vintermössa herr",
+        imageUrl: "\Vintermössa herr.jpg",
+        price: 350,
+        description: "Varm och snygg!",
     },
     {
-        name: "Produkt 9",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Vinteroverall barn gul",
+        imageUrl: "\Vinteroverall barn gul.jpg",
+        price: 595,
+        description: "Varm och funktionell!"
     },
     {
-        name: "Produkt 10",
-        imageUrl: "/landscape-placeholder.svg",
-        price: 99,
-        description: "Wow, vilken toppengrej!"
+        name: "Vinteroverall barn orange",
+        imageUrl: "\Vinteroverall barn orange.jpg",
+        price: 59,
+        description: "Varm och funktionell i härlig färg!"
     },
 ]
