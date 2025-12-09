@@ -128,7 +128,7 @@ const renderCart = () => {
 
         const checkoutBtn = document.createElement("a");
         checkoutBtn.className = "btn btn-primary btn-lg px-4";
-        checkoutBtn.href = "/checkout.html";  // eller din kassasida
+        checkoutBtn.href = "/checkout.html";
         checkoutBtn.innerText = "Gå till kassan";
 
         checkoutContainer.appendChild(checkoutBtn);
