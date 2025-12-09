@@ -36,8 +36,8 @@ const renderProducts = (products: Product[]) => {
         // Bild
         const img = document.createElement("img");
         img.src = product.imageUrl;
-        priceTag.innerHTML = product.price.toString();
-        productDescription.innerHTML = product.description;
+/*         priceTag.innerHTML = product.price.toString();
+        productDescription.innerHTML = product.description; */
         img.className = "card-img-top";
         img.alt = product.name;
 
@@ -53,7 +53,7 @@ const renderProducts = (products: Product[]) => {
         // Pris (behövs göra om till number)
         const priceTag = document.createElement("p");
         priceTag.className = "card-text fw-bold";
-        priceTag.textContent = product.price;
+        priceTag.textContent = product.price.toString();
 
         // Produktbeskrivning
         const productDescription = document.createElement("p");
