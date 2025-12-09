@@ -5,6 +5,7 @@ const productGrid = document.getElementById("product-grid") as HTMLDivElement;
 
 if(productGrid){
     productGrid.innerHTML = "";
+    productGrid.className = "row g-4";
 }
 
 export let cart: Product[] = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -23,29 +24,63 @@ const renderProducts = (products: Product[]) => {
     if(!productGrid) return; 
 
     products.forEach((product) => {
-        const productContainer = document.createElement("div");
-        const productName = document.createElement("h3");
-        const imgContainer = document.createElement("div");
-        const img = document.createElement("img");
-        const priceTag = document.createElement("p");
-        const productDescription = document.createElement("p");
 
-        productName.innerHTML = product.name;
+        // Kolumn (desktop)
+        const col = document.createElement("div");
+        col.className = "col-12 col-md-6";
+
+        // Produktkort
+        const card = document.createElement("div");
+        card.className = "card h-100 shadow-sm";
+
+        // Bild
+        const img = document.createElement("img");
         img.src = product.imageUrl;
         priceTag.innerHTML = product.price.toString();
         productDescription.innerHTML = product.description;
+        img.className = "card-img-top";
+        img.alt = product.name;
 
-        productContainer.addEventListener("click", () => {
+        // Behållare
+        const cardBody = document.createElement("div");
+        cardBody.className = "card-body";
+
+        // Produktnamn
+        const productName = document.createElement("h5");
+        productName.className = "card-title";
+        productName.textContent = product.name;
+
+        // Pris (behövs göra om till number)
+        const priceTag = document.createElement("p");
+        priceTag.className = "card-text fw-bold";
+        priceTag.textContent = product.price;
+
+        // Produktbeskrivning
+        const productDescription = document.createElement("p");
+        productDescription.className = "card-text text-muted";
+        productDescription.textContent = product.description;
+
+        // Knapp
+        const buyBtn = document.createElement("button");
+        buyBtn.className = "btn btn-primary mt-auto"; 
+        buyBtn.textContent = "Lägg i kundkorgen";
+
+        // Lägg till i kundkorgen
+        buyBtn.addEventListener("click", () => {
             addToCart(product);
         });
 
-        imgContainer.appendChild(img);
-        productContainer.appendChild(productName);
-        productContainer.appendChild(imgContainer);
-        productContainer.appendChild(priceTag);
-        productContainer.appendChild(productDescription);
+        // Bygg ihop
+        cardBody.appendChild(productName);
+        cardBody.appendChild(priceTag);
+        cardBody.appendChild(productDescription);
+        cardBody.appendChild(buyBtn);
 
-        productGrid.appendChild(productContainer);
+        card.appendChild(img);
+        card.appendChild(cardBody);
+
+        col.appendChild(card);
+        productGrid.appendChild(col);
 
     });
 
