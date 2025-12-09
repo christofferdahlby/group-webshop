@@ -1,4 +1,7 @@
 import './style.css'
+import { renderCart } from "../src/utils/renderCart"
+
+
 
 const radios = document.querySelectorAll("input[name='payment']") 
 const cardInfo = document.getElementById("cardInfo") as HTMLDivElement  ;
@@ -32,9 +35,9 @@ radios.forEach(r => {
 
 //Här skappar jag html i DOM:n
 export const summaryBox = () => {
+
   const checkOutSection = document.createElement("div");
   const placeOrder = document.createElement("button");
-
  
       checkOutSection.className = "checkout-container";
 
@@ -63,5 +66,5 @@ export const summaryBox = () => {
       document.body.appendChild(checkOutSection);
 }
 
-
+renderCart();
 summaryBox();

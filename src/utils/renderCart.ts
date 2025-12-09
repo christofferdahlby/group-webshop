@@ -20,8 +20,8 @@ const removeFromCart = (index: number) => {
     renderCart();
 }
 
-const renderCart = () => {
-
+export const renderCart = () => {
+ 
     if(!cartContainer) return;
 
     const cart = getCart();
