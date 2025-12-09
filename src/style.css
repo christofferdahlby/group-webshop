@@ -45,6 +45,7 @@ h1 {
     text-align: center;
     margin-top: -25%;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
 body {
   margin: 0;
   place-items: center;
@@ -55,71 +56,9 @@ body {
   background-color: white;
   color: black;
 }
-/**/
-.containerItems {
-  display: grid;
-  justify-content: center;
-  grid-template-columns: 100%;
-  padding: 16px;
-  height: 500px;
-  width: 65%;
-  background-color: beige;
-}
 
-.shopItems {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  width: 65%;
-  color: black;
-}
 
-.Clothing {
-  width: 200px;
-  height: 200px;
-  position: absolute;
-  right: 1000px;
-  bottom: 400px;
-}
-
-#GoCheckOut {
-  position: absolute;
-  right: 70px;
-  top: 200px;
-}
-
-#continueShoping {
-  position: absolute;
-  right: 70px;
-  top: 150px;
-}
-
-.itembody {
-  align-content: flex-start;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: 100%;
-  overflow: hidden;
-}
-
-.ProductItem {
-  position: absolute;
-  top: 100px;
-}
-
-.sizeBar {
-  position: absolute;
-  top: 150px;
-}
-
-.nameRow {
-  display: flex;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-/**/
-
-.container {
+.OUTcontainer {
   width: 80;
   max-width: 700px;
   margin: 50px auto;
@@ -198,7 +137,7 @@ input, section {
 }
 
 
-h1 {
+.Kassa {
   font-size: 3.2em;
   line-height: 1.1;
 

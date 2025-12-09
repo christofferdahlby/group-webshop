@@ -89,7 +89,7 @@ const renderCart = () => {
 
         const price = document.createElement("p");
         price.className = "card-text";
-        price.innerText = `${item.price} kr`;
+        price.innerText = `${item.price.toString()} kr`;
 
         const descr = document.createElement("p");
         descr.className = "card-text";
