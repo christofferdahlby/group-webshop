@@ -38,6 +38,7 @@ const renderProducts = (products: Product[]) => {
         img.src = product.imageUrl;
         img.className = "card-img-top";
         img.alt = product.name;
+        img.style.maxHeight = "50px";
 
         // Behållare
         const cardBody = document.createElement("div");
