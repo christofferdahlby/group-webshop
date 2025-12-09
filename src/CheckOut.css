@@ -114,6 +114,8 @@ body {
 .checkout-container {
   display: grid;
   position: absolute;
+  box-shadow: 100px;
+  border: 2px solid lightgray;
   width: 400px;
   height: 300px;
   top: 60px;

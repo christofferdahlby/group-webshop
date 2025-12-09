@@ -1,5 +1,5 @@
-import { renderCart } from "./utils/renderCart";
 import type { Product } from "./models/Product";
+import { renderCart } from "./utils/renderCart";
 
 const radios = document.querySelectorAll("input[name='payment']") 
 const cardInfo = document.getElementById("cardInfo") as HTMLDivElement  ;
@@ -59,7 +59,6 @@ export const summaryBox = () => {
       });
 
 
-
       checkOutSection.appendChild(placeOrder);
       document.body.appendChild(checkOutSection);
 }
@@ -88,6 +87,23 @@ function renderTotal() {
     totalEl.className = "totResult";
   }
 
+
+  function renderCheckoutImages() {
+  const cart: Product[] = loadCart();
+  const container = document.getElementById("CheckImg")!;
+
+  container.innerHTML = "";
+
+  cart.forEach(item => {
+    const img = document.createElement("img");
+    img.src = item.imageUrl;
+    img.alt = item.name
+    img.className = "smollImg"
+
+    container.appendChild(img);
+  });
+}
+renderCheckoutImages();
 renderTotal();
 renderCart();
 summaryBox();
