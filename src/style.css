@@ -1,27 +1,118 @@
-/* Navigation */
-#navigation {
-    width: 100%;
-    padding: 20px;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    list-style: none;
-    position: absolute;
-    top: 0;
-    left: 0;
 
+/*   NAVIGATION – används på ALLA sidor   */
 
-#navigation li {
-    list-style: none;
+.navbar-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+
+  padding: 20px 0;
+  margin: 0;
+
+  list-style: none;
+  z-index: 1000;
 }
 
-#navigation a {
-    color: darkblue;
-    text-decoration: none;
-    font-size: 1.2rem;
-    font-weight: bold;
+.navbar-top li a {
+  color: darkblue;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
+.navbar-top li a:hover {
+  text-decoration: underline;
 }
+
+
+/*   HERO för INDEX (med bakgrundsbild)   */
+
+.hero.index {
+  height: 100vh;
+  background-image: url('/snow.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+
+/*   HERO för PRODUCTS + CART (ingen bild) */
+
+.hero.page {
+  height: 120px;
+  position: relative;
+  background: transparent;
+}
+
+h1 {
+  margin-top: -19%;
+}
+
+.product-image {
+  width: 400px;        
+  height: auto;        /* behåller proportioner */
+  object-fit: contain; /* snygg beskärning */
+  margin: 20px auto 0; /* centrerar */
+  display: block;
+}
+
+.card {
+  width: 260px;        
+  border-radius: 12px;
+}
+
+#product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+#product-grid > * {
+  flex: 0 0 calc(50% - 30px) !important;
+  max-width: calc(50% - 30px) !important;
+  box-sizing: border-box;
+}
+
+#product-grid > .card {
+  width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+#product-grid .card {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+@media (max-width: 575.98px) {
+  #product-grid > * {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+.product-image {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  display: block;
+  margin: 12px auto;
+}
+
 

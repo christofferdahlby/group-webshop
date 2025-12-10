@@ -34,12 +34,11 @@ const renderProducts = (products: Product[]) => {
         card.className = "card h-100 shadow-sm";
 
         // Bild
-        const img = document.createElement("img");
-        img.src = product.imageUrl;
-        img.className = "card-img-top";
-        img.alt = product.name;
-        img.style.maxHeight = "100px";
-        img.style.maxWidth= "50px";
+       const img = document.createElement("img");
+       img.src = product.imageUrl;
+       img.alt = product.name;
+       img.className = "img-fluid product-image";
+       
 
         // Behållare
         const cardBody = document.createElement("div");
