@@ -63,10 +63,13 @@ export const summaryBox = () => {
       document.body.appendChild(checkOutSection);
 }
 
+// här hämtar scripten data från localstorage
 function getCart(cart: any[]) {
   localStorage.setItem("cart",JSON.stringify(cart));
 }
+// här hämtar scripten data från localstorage
 
+// här räknar den ut totala värden från cart
 function loadCart(): any[] {
   return JSON.parse(localStorage.getItem("cart") || "[]" );
 }
@@ -77,7 +80,9 @@ function calculateCartTotal(cart: any[]): number {
   }, 0);
 
 }
+// här räknar den ut totala värden från cart
 
+//här visar scripten total pris på DOM
 function renderTotal() {
     const cart = loadCart();
     const total = calculateCartTotal(cart);
@@ -86,8 +91,10 @@ function renderTotal() {
     totalEl.textContent = `Totalt: ${total} kr`;
     totalEl.className = "totResult";
   }
+  //här visar scripten total pris på DOM
 
-
+  
+  // hämtas bilderna(produkt img) från kart 
   function renderCheckoutImages() {
   const cart: Product[] = loadCart();
   const container = document.getElementById("CheckImg")!;
@@ -95,14 +102,26 @@ function renderTotal() {
   container.innerHTML = "";
 
   cart.forEach(item => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "itemName";
+
+    const name = document.createElement("p");
+    name.textContent = item.name;
+    name.className ="Item";
+
     const img = document.createElement("img");
     img.src = item.imageUrl;
-    img.alt = item.name
+    img.alt = item.name;
     img.className = "smollImg"
+    
+    wrapper.appendChild(img);
+    wrapper.appendChild(name);
 
-    container.appendChild(img);
+    container.appendChild(wrapper);
+    // hämtas bilderna(produkt img) från kart 
   });
 }
+
 renderCheckoutImages();
 renderTotal();
 renderCart();
