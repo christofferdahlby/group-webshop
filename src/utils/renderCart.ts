@@ -1,7 +1,7 @@
 import type { Product } from "../models/Product";
 import { saveCart } from "../products";
 
-const cartContainer = document.getElementById("cart") as HTMLDivElement;
+const cartContainer = document.getElementById("cart-items") as HTMLDivElement;
 
 const getCart = (): Product[] => {
     const stored = localStorage.getItem("cart");
