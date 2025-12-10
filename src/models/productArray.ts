@@ -58,7 +58,7 @@ export const products: Product[] = [
     {
         name: "Vinteroverall barn orange",
         imageUrl: "\Vinteroverall barn orange.jpg",
-        price: 59,
+        price: 595,
         description: "Varm och funktionell i härlig färg!"
     },
 ]

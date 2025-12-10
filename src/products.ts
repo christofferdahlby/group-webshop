@@ -15,8 +15,15 @@ export const saveCart = (cart: Product[]) => {
 }
 
 export const addToCart =  (product: Product) => {
-    cart.push(product);
-    console.log(cart); // ta bort sen
+
+    const existing = cart.find(p => p.name === product.name);
+
+    if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+    
     saveCart(cart);
 }
 
@@ -34,10 +41,10 @@ const renderProducts = (products: Product[]) => {
         card.className = "card h-100 shadow-sm";
 
         // Bild
-       const img = document.createElement("img");
-       img.src = product.imageUrl;
-       img.alt = product.name;
-       img.className = "img-fluid product-image";
+        const img = document.createElement("img");
+        img.src = product.imageUrl;
+        img.alt = product.name;
+        img.className = "img-fluid product-image";
        
 
         // Behållare
@@ -49,10 +56,10 @@ const renderProducts = (products: Product[]) => {
         productName.className = "card-title";
         productName.textContent = product.name;
 
-        // Pris (behövs göra om till number)
+        // Pris
         const priceTag = document.createElement("p");
         priceTag.className = "card-text fw-bold";
-        priceTag.textContent = product.price.toString();
+        priceTag.textContent = (product.price.toString() + " kr");
 
         // Produktbeskrivning
         const productDescription = document.createElement("p");

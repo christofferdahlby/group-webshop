@@ -103,10 +103,47 @@ export const renderCart = () => {
             removeFromCart(index);
         });
 
+        // Quantity-kontroller
+
+        const qtyContainer = document.createElement("div");
+        qtyContainer.className = "d-flex align-items-center gap-2 mt-2";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.className = "btn btn-outline-secondary btn-sm";
+        minusBtn.innerText = "-";
+
+        const qtyText = document.createElement("span");
+        qtyText.innerText = item.quantity?.toString() ?? "1";
+
+        const plusBtn = document.createElement("button");
+        plusBtn.className = "btn btn-outline-secondary btn-sm";
+        plusBtn.innerText = "+";
+
+        plusBtn.addEventListener("click", () => {
+            item.quantity = (item.quantity || 1) + 1;
+            saveCart(cart);
+            renderCart();
+        });
+
+        minusBtn.addEventListener("click", () => {
+            if ((item.quantity || 1) > 1) {
+                item.quantity!--;
+            } else {
+                cart.splice(index, 1);
+            }
+            saveCart(cart);
+            renderCart();
+        });
+
         // Bygg ihop
+        qtyContainer.appendChild(minusBtn);
+        qtyContainer.appendChild(qtyText);
+        qtyContainer.appendChild(plusBtn);
+
         cardBody.appendChild(title);
         cardBody.appendChild(price);
         cardBody.appendChild(descr);
+        cardBody.appendChild(qtyContainer);
         cardBody.appendChild(removeBtn);
 
         bodyCol.appendChild(cardBody);
@@ -122,7 +159,7 @@ export const renderCart = () => {
         
         // Här ska det totala priset visas
         const totalPrice = cart.reduce((sum, item) => {
-        return sum + item.price;
+            return sum + item.price * (item.quantity || 1);
         }, 0);
 
         const totalContainer = document.createElement("div");
