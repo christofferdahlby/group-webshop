@@ -102,12 +102,14 @@ function renderTotal() {
   container.innerHTML = "";
 
   cart.forEach(item => {
+    //här hämtar man product name//
     const wrapper = document.createElement("div");
     wrapper.className = "itemName";
 
     const name = document.createElement("p");
     name.textContent = item.name;
     name.className ="Item";
+    //här hämtar man product name//
 
     const img = document.createElement("img");
     img.src = item.imageUrl;

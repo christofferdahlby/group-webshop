@@ -204,6 +204,8 @@ input:focus {
 
 .ItemUse {
   margin-left: auto;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .btn-submit:hover {
