@@ -139,5 +139,11 @@ main {
   padding-top: 24px; /* ger plats för navigationen */
 }
 
+.navbar-top li a {
+  display: flex;
+  align-items: center;   /* centrera ikon + text vertikalt */
+  gap: 6px;              /* lite mellanrum mellan ikon och text */
+}
+
 
 
