@@ -33,66 +33,6 @@ body {
   color: black;
 }
 
-.containerItems {
-  display: grid;
-  justify-content: center;
-  grid-template-columns: 100%;
-  padding: 16px;
-  height: 500px;
-  width: 65%;
-  background-color: beige;
-}
-
-.shopItems {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  width: 65%;
-  color: black;
-}
-
-.Clothing {
-  width: 200px;
-  height: 200px;
-  position: absolute;
-  right: 1000px;
-  bottom: 400px;
-}
-
-#GoCheckOut {
-  position: absolute;
-  right: 70px;
-  top: 200px;
-}
-
-#continueShoping {
-  position: absolute;
-  right: 70px;
-  top: 150px;
-}
-
-.itembody {
-  align-content: flex-start;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: 100%;
-  overflow: hidden;
-}
-
-.ProductItem {
-  position: absolute;
-  top: 100px;
-}
-
-.sizeBar {
-  position: absolute;
-  top: 150px;
-}
-
-.nameRow {
-  display: flex;
-  max-width: 100%;
-  overflow: hidden;
-}
 
 .container {
   width: 80;
@@ -107,15 +47,17 @@ body {
 
 .totResult {
   position: absolute;
-  top: 170px;
-  right: 260px;
+  top: 500px;
+  right: 155px;
 }
 
 .checkout-container {
   display: grid;
   position: absolute;
+  box-shadow: 100px;
+  border: 2px solid lightgray;
   width: 400px;
-  height: 300px;
+  height: 600px;
   top: 60px;
   left: 73%;
   padding: 15px;
@@ -221,7 +163,8 @@ input:focus {
   width: 300px;
   height: 100px;
   position: absolute;
-  top: 150px;
+  top: 500px;
+  left: 50px;
   background-color: green;
   color: white;
   border: none;
@@ -244,6 +187,25 @@ input:focus {
   border-radius: 100px;
   font-size: 16px;
   cursor: pointer;
+}
+
+
+.smollImg {
+  position: relative; 
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 80px;
+
+  margin-left: 750px;
+  top: -2050px;
+}
+
+
+.ItemUse {
+  margin-left: auto;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .btn-submit:hover {
