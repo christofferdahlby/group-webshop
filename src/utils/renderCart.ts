@@ -1,24 +1,6 @@
-import type { Product } from "../models/Product";
-import { saveCart } from "../products";
+import { getCart, removeFromCart, saveCart, updateCartBadge } from "../utils/cartService";
 
 const cartContainer = document.getElementById("cart-items") as HTMLDivElement;
-
-const getCart = (): Product[] => {
-    const stored = localStorage.getItem("cart");
-    try {
-        return stored ? JSON.parse(stored) : [];
-    } catch {
-        return [];
-    }
-    
-};
-
-const removeFromCart = (index: number) => {
-    const cart = getCart();
-    cart.splice(index, 1);
-    saveCart(cart);
-    renderCart();
-}
 
 export const renderCart = () => {
  
@@ -101,6 +83,8 @@ export const renderCart = () => {
 
         removeBtn.addEventListener("click", () => {
             removeFromCart(index);
+            renderCart();
+            updateCartBadge();
         });
 
         // Quantity-kontroller
@@ -123,6 +107,7 @@ export const renderCart = () => {
             item.quantity = (item.quantity || 1) + 1;
             saveCart(cart);
             renderCart();
+            updateCartBadge();
         });
 
         minusBtn.addEventListener("click", () => {
@@ -133,6 +118,7 @@ export const renderCart = () => {
             }
             saveCart(cart);
             renderCart();
+            updateCartBadge();
         });
 
         // Bygg ihop
@@ -184,3 +170,4 @@ export const renderCart = () => {
 }
 
 renderCart();
+updateCartBadge();
