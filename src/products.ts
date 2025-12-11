@@ -1,5 +1,6 @@
 import type { Product } from "./models/Product";
 import { products } from "./models/productArray";
+import { addToCart } from "./utils/cartService";
 
 const productGrid = document.getElementById("product-grid") as HTMLDivElement;
 
@@ -9,23 +10,6 @@ if(productGrid){
 }
 
 export let cart: Product[] = JSON.parse(localStorage.getItem("cart") || "[]");
-
-export const saveCart = (cart: Product[]) => {
-    localStorage.setItem("cart", JSON.stringify(cart));
-}
-
-export const addToCart =  (product: Product) => {
-
-    const existing = cart.find(p => p.name === product.name);
-
-    if (existing) {
-        existing.quantity = (existing.quantity || 1) + 1;
-    } else {
-        cart.push({ ...product, quantity: 1 });
-    }
-    
-    saveCart(cart);
-}
 
 const renderProducts = (products: Product[]) => {
     if(!productGrid) return; 
