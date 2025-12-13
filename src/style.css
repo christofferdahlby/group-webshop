@@ -117,7 +117,7 @@
 
 /* Flytta ned innehållet under navigationen */
 .page-content {
-  padding-top: 140px; /* justera om vill mer/mindre mellanrum */
+  padding-top: 140px;
 }
 
 /* Centrera produkter i cart.html */
@@ -136,8 +136,150 @@
 
 .page-content,
 main {
-  padding-top: 24px; /* ger plats för navigationen */
+  padding-top: 24px;
 }
+
+
+/* CHECKOUT-SIDA */
+
+#checkout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+#payment-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.payMethod-card img {
+  width: 80px;
+  height: auto;
+  object-fit: contain;
+}
+
+.payMethod-swish img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.payMethod-klarna img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+}
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.checkout-item img {
+    width: 80px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.qty-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.qty-row button {
+    width: 32px;
+    height: 32px;
+}
+
+.removeBtn {
+    margin-left: 15px;
+}
+
+/* OVERLAY */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+  display: none;
+}
+
+/* LOADER BEHÅLLARE */
+#loader {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+
+  height: 300px;
+  width: 300px;
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  align-items: center;
+  justify-content: center;
+}
+
+/* SPINNER - SNURRANDE CIRKEL */
+.spinner {
+  position: absolute;
+
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+  border: 15px solid #c0d291;
+  border-top-color: #79cbda;
+
+  animation: spin 1s linear infinite;
+}
+
+/* ROTATION */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* FÄRDIGLADDAT */
+#loader.done .spinner {
+  animation: none;
+  border-color: #4caf50;
+  border-top-color: #4caf50;
+}
+
+/* SVG CHECKMARK */
+.checkmark {
+  width: 140px;
+  height: 140px;
+}
+
+.checkmark path {
+  fill: none;
+  stroke: #4caf50;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: draw 0.4s ease-out forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
 
 
 

@@ -1,6 +1,6 @@
 import type { Product } from "./models/Product";
 import { products } from "./models/productArray";
-import { addToCart } from "./utils/cartService";
+import { addToCart, updateCartBadge } from "./utils/cartService";
 
 const productGrid = document.getElementById("product-grid") as HTMLDivElement;
 
@@ -77,4 +77,5 @@ const renderProducts = (products: Product[]) => {
 }
 if (productGrid) {
     renderProducts(products);
+    updateCartBadge();
 }

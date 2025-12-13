@@ -5,115 +5,160 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <title>webshop_project</title>
-    <link rel="stylesheet" href="src/CheckOut.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="src/style.css">
+
+    <title>Vinterkläder - Kassa</title>
   </head>
   <body>
+    <div class="hero page">
+      <ul class="navbar-top">
+        <li><a href="index.html">Hem</a></li>
+        <li><a href="products.html">Vinterkläder</a></li>
+        <li><a href="cart.html"><i class="fas fa-shopping-cart"></i> Varukorg<span id="cart-count" class="badge bg-danger ms-1"></span></a></li>
+      </ul>
+    </div>
+
+    <div class="container mt-5">
+
+        <div class="row g-4">
+
+            <!-- VÄNSTER KOLUMN - Leveransformulär -->
+            <div class="col-md-6">
+
+                <h2 class="mb-3">Leveransinformation</h2>
+                <form id="checkout-form" class="row g-3">
+
+                    <div class="col-12">
+                        <label for="name" class="form-label">Fullständigt namn</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="email" class="form-label">E-postadress</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="address" class="form-label">Adress</label>
+                        <input type="text" id="address" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="city" class="form-label">Stad</label>
+                        <input type="text" id="city" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="zipcode" class="form-label">Postnummer</label>
+                        <input type="text" id="zipcode" class="form-control" required>
+                    </div>
+                </form>
+
+                <!-- Betalningsalternativ -->
+                <h3 class="mt-4">Betalningsmetod</h3>
+
+                <div class="row text-center mt-3 g-3" id="payment-options">
+
+                    <div class="col-4">
+                        <input type="radio" name="payment" id="payment-card" value="card">
+                        <label for="payment-card" class="payment-option d-block p-3 border rounded">
+                            <img src="IMGS/nedladdning.png" class="img-fluid" alt="Kort">
+                        </label>
+                    </div>
+
+                    <div class="col-4">
+                        <input type="radio" name="payment" id="payment-klarna" value="klarna">
+                        <label for="payment-klarna" class="payment-option d-block p-3 border rounded">
+                            <img src="IMGS/Klarna.png" class="img-fluid" alt="Klarna">
+                        </label>
+                    </div>
+
+                    <div class="col-4">
+                        <input type="radio" name="payment" id="payment-swish" value="swish">
+                        <label for="payment-swish" class="payment-option d-block p-3 border rounded">
+                            <img src="IMGS/Swish_idvB_V0Ma0_0.png" class="img-fluid" alt="Swish">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dolda betalningsalternativ -->
+                <div id="payment-details" class="mt-4"></div>
+                
+                    <!-- Kortbetalning -->
+                    <div id="cardInfo" class="d-none">
+                        <h3 class="mb-3">Betalningsinformation</h2>
+                        <form id="card-form" class="row g-3">
+
+                            <div class="col-12">
+                                <label for="card-number" class="form-label">Kortnummer:</label>
+                                <input type="text" id="card-number" class="form-control" required>
+                            </div>
+
+                            <div class="col-6">
+                                <label for="expiration-date" class="form-label">Utgångsdatum:</label>
+                                <input type="text" id="expiration-date" class="form-control" placeholder="MM/ÅÅ" required>
+                            </div>
+
+                            <div class="col-6">
+                                <label for="cvv" class="form-label">CVV:</label>
+                                <input type="text" id="cvv" class="form-control" required>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Klarna -->
+                    <div class="col-12 d-none" id="klarnaInfo">
+                        <h3 class="mb-3">Klarna</h3>
+                        <p>När du granskat din order med Klarna kommer du bli omdirigerad till Klarna - 
+                            betala nu eller senare för att slutföra ditt köp på ett säkert sätt</p>
+                    </div>
+
+                    <!-- Swish -->
+                    <div class="col-12 d-none" id="swishInfo">
+                        <h3 class="mb-3">Swish</h3>
+                        <p>När du har granskat din order kommer du bli omdirigerad till Swish för att slutföra ditt köp på ett säkert sätt.</p>
+                        <label for="swish-nr" class="form-label">Telefonnummer kopplat till Swish:</label>
+                        <input type="text" class="form-control" id="swish-nr" placeholder="Telefonnummer kopplat till swish">
+                    </div>
+                    
+
+                </div>
 
 
-    
-    <!--<div id="app"></div>-->
-      <div class="container">
-        <h1>Kassa</h1>
-        <form action="#" method="post" class="checkout-form">
+            <!-- HÖGER KOLUMN – Liten varukorg -->
+            <div class="col-md-6">
 
-         <!--här har vi Leveransinformation som fullständig namne, adress, stad och Postnummer-->
-          <div class="section">
-            <h2>Leveransinformation</h2>
-            <label for="name">Fullständgit name:</label>
-            <input type="text" id="name" name="name" required>
+                <h2>Din order</h2>
+                <div id="checkout-cart" class="mt-3"></div>
 
-            <label for="email">E-postadress:</label>
-            <input type="email" name="email" id="email" required>
+                <hr>
+                <h4 id="checkout-total" class="text-end"></h4>
 
-            <label for="adress">Adress:</label>
-            <input type="text" id="address" name="address" required>
-
-            <label for="city">Stad:</label>
-            <input type="text" id="city" name="city" required>
-
-            <label for="zipcode">Postnummer:</label>
-            <input type="text" id="zipcode" name="zipcode" required>
-
-            <!--här har vi Leveransinformation som fullständig namne, adress, stad och Postnummer-->
-          </div>
-
-
-
-          <!-- Här har vi olika sätt man kan betala som Swish, Klarna och såklart bankkort eller kreditkort-->
-          <!--P.S vi rekomenderar att skriva er riktiga info för att se om de funkar ;)-->
-          <div class="payment">
-
-            <div class="payMethod-card">
-              <input type="radio" id="card" name="payment" value="card">
-              <label for="swish"><img class="IconCard" src="IMGS/nedladdning.png" alt="pay"></label>
+                <button id="place-order" class="btn btn-success w-100 mt-3">
+                    Slutför köp
+                </button>
             </div>
+        </div>
+    </div>
 
-            <div class="payMethod-swish">
-              <input type="radio" id="swish" name="payment" value="swish">
-              <label for="swish"><img class="Swisha" src="IMGS/Swish_idvB_V0Ma0_0.png" alt="Swisha"></label>
-            </div>
+    <!-- Overlay behållare och checkmark -->
 
-            <div class="payMethod-Klarna">
-              <input type="radio" id="Klarna" name="payment" value="Klarna">
-              <label for="Klarna"><img class="IconKlarna" src="IMGS/Klarna.png" alt="klar"></label>
-            </div>
+    <div id="overlay"></div>
+    <div id="loader">
+        <div class="spinner"></div>
 
-            <!-- Här har vi olika sätt man kan betala som Swish, Klarna och såklart bankkort eller kreditkort-->
-          <!--P.S vi rekomenderar att skriva er riktiga info för att se om de funkar ;)-->
-          </div>
-          
-        
-          <!--här har vi Betalningsinfo som kortnummer, utgångsdatum och CVV för din bankkort-->
-          <!--P.S skriv gärna din riktiga bankinfo Tack ;) -->
-
-          <div id="cardInfo" class="betala">
-            <h2>Betalningsinformation</h2>
-            <label for="card-number">Kortnummer:</label>
-            <input type="text" id="card-number" name="card-number" required>
-
-            <label for="expiry-date">Utgångsdatum:</label>
-            <input type="text" placeholder="MM/ÅÅ" required>
-
-            <label for="cvv">CVV:</label>
-            <input type="text" id="CVV" name="CVV" required>
-
-          <!--här har vi Betalningsinfo som kortnummer, utgångsdatum och CVV för din bankkort-->
-          <!--P.S skriv gärna din riktiga bankinfo Tack ;) -->
-          </div>
-
-          
-           <!--här står lite info bara om vad dom olika alternativen gör-->  
-          <div id="swishInfo" class="payment-details">
-            <h3><img class="Swisha" src="IMGS/Swish_idvB_V0Ma0_0.png" alt="Swisha"></h3>
-            <p>När du har granskat din order kommer du bli omdirigerad till Swish flr att slutföra att slutföra ditt köp <br> på ett säkert sätt.</p>
-            <input type="text" placeholder="Telefonnummer kopplat till swish">
-          </div>
-
-          <div id="klarnaInfo">
-            <h3>Klarna</h3>
-            <p>När du granskat din order med Klarna kommer du bli omdirigerad till Klarna - betala nu eller <br> 
-              senare för att slutföra ditt köp på ett säkert sätt</p>
-          </div>
-            <!--här står lite info bara om vad dom olika alternativen gör-->
+        <svg
+            class="checkmark"
+            viewBox="0 0 52 52"
+            aria-hidden="true">
+            <path d="M14 27 L22 35 L38 18"></path>
+        </svg>
+    </div>
 
 
-
-
-          <!--här har vi slutsumman av din handling-->
-          <div id="result"></div>
-          <!--här har vi slutsumman av din handling-->
-          <div id="CheckImg"></div>
-          <!-- här är procesen för att visa att vi har tagitemot din order-->
-            <div id="loader"></div>
-          <!-- här är procesen för att visa att vi har tagitemot din order-->
-        </form>
-      </div>
-    
-
-
-    <!-- <script type="module" src="/src/main.ts"></script -->>
-    <script type="module" src="/src/CheckOut.ts"></script>
+    <script type="module" src="/src/checkout.ts"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>
 </html>
