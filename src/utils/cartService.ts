@@ -1,5 +1,12 @@
 import type { Product } from "../models/Product";
 
+export const getCartTotal = () => {
+    const cart = getCart();
+    return cart.reduce((sum, item) => 
+        sum + item.price * (item.quantity || 1)
+    , 0);
+};
+
 export const updateCartBadge = () => {
     const badge = document.getElementById("cart-count");
     if (!badge) return;
